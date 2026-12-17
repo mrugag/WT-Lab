@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AJAX Methods</title>
+
+    <!-- Linking external CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Importing jQuery library from CDN -->
+    <!-- Required for $.ajax(), $.getJSON() and $.parseJSON() -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+
+        // ==================================================
+        // a) AJAX WITHOUT jQuery
+        // ==================================================
+
+        function loadText() {
+
+            // Creating an XMLHttpRequest object
+            // It is used to send HTTP requests to a server
+            var x = new XMLHttpRequest();
+
+            // Preparing the GET request
+            // "GET"   = Retrieve data
+            // "data.txt" = File from which data is requested
+            // true    = Asynchronous request
+            x.open("GET", "data.txt", true);
+
+            // Executes when the request finishes loading
+            x.onload = function() {
+
+                // responseText contains the received text
+                // getElementById() selects the HTML element with id="text1"
+                // innerHTML inserts the received text into that element
+                document.getElementById("text1").innerHTML =
+                    x.responseText;
+            };
+
+            // Sends the AJAX request
+            x.send();
+        }
+
+
+        // ==================================================
+        // b) AJAX WITH jQuery
+        // ==================================================
+
+        function loadTextJQuery() {
+
+            // $.ajax() is jQuery's method for sending AJAX requests
+            $.ajax({
+
+                // Specifies the file to retrieve
+                url: "data.txt",
+
+                // Executes when the request is successful
+                // 'data' contains the text received from data.txt
+                success: function(data) {
+
+                    // $("#text2") selects the element with id="text2"
+                    // html(data) inserts the received content into it
+                    $("#text2").html(data);
+                }
+            });
+        }
+
+
+        // ==================================================
+        // c) getJSON() METHOD
+        // ==================================================
+
+        function loadJSON() {
+
+            // $.getJSON() retrieves JSON data from data.json
+            // The received JSON is automatically converted into
+            // a JavaScript object and passed to the callback
+            $.getJSON("data.json", function(data) {
+
+                // Accessing individual values using dot notation
+                // data.name   = Rahul
+                // data.age    = 21
+                // data.course = CSE
+
+                // Displaying the JSON values inside the HTML element
+                // <br> creates a line break between each value
+                $("#text3").html(
+                    "Name: " + data.name + "<br>" +
+                    "Age: " + data.age + "<br>" +
+                    "Course: " + data.course
+                );
+            });
+        }
+
+
+        // ==================================================
+        // d) parseJSON() METHOD
+        // ==================================================
+
+        function parseJSONData() {
+
+            // Creating a string containing JSON-formatted data
+            // At this stage, str is a STRING, not a JavaScript object
+            var str = '{"name":"Rahul","age":20,"course":"CSE"}';
+
+            // $.parseJSON() converts the JSON string into
+            // a JavaScript object and stores it in data
+            var data = $.parseJSON(str);
+
+            // Accessing object properties using dot notation
+            // data.name   = Rahul
+            // data.age    = 20
+            // data.course = CSE
+
+            // Displaying the converted JSON values inside text4
+            $("#text4").html(
+                "Name: " + data.name + "<br>" +
+                "Age: " + data.age + "<br>" +
+                "Course: " + data.course
+            );
+        }
+
+    </script>
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- Main heading -->
+        <h1>AJAX Methods</h1>
+
+
+        <!-- ==========================================
+             a) AJAX WITHOUT jQuery
+             ========================================== -->
+
+        <div class="box">
+
+            <h2>a) AJAX without jQuery</h2>
+
+            <!-- Calls loadText() when clicked -->
+            <button onclick="loadText()">Load Text</button>
+
+            <!-- Retrieved text from data.txt is displayed here -->
+            <p id="text1"></p>
+
+        </div>
+
+
+        <!-- ==========================================
+             b) AJAX WITH jQuery
+             ========================================== -->
+
+        <div class="box">
+
+            <h2>b) AJAX with jQuery</h2>
+
+            <!-- Calls loadTextJQuery() when clicked -->
+            <button onclick="loadTextJQuery()">Load Text</button>
+
+            <!-- Retrieved text from data.txt is displayed here -->
+            <p id="text2"></p>
+
+        </div>
+
+
+        <!-- ==========================================
+             c) getJSON() METHOD
+             ========================================== -->
+
+        <div class="box">
+
+            <h2>c) getJSON() Method</h2>
+
+            <!-- Calls loadJSON() when clicked -->
+            <button onclick="loadJSON()">Load JSON</button>
+
+            <!-- Retrieved JSON values are displayed here -->
+            <p id="text3"></p>
+
+        </div>
+
+
+        <!-- ==========================================
+             d) parseJSON() METHOD
+             ========================================== -->
+
+        <div class="box">
+
+            <h2>d) parseJSON() Method</h2>
+
+            <!-- Calls parseJSONData() when clicked -->
+            <button onclick="parseJSONData()">Parse JSON</button>
+
+            <!-- Converted JSON values are displayed here -->
+            <p id="text4"></p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+
+/* General webpage styling */
+body {
+    font-family: Arial;
+    background-color: lightgray;
+    padding: 20px;
+}
+
+
+/* Main container holding all four AJAX sections */
+.container {
+    width: 600px;
+    margin: auto;
+}
+
+
+/* Main heading alignment */
+h1 {
+    text-align: center;
+}
+
+
+/* Styling for each AJAX section */
+.box {
+    background-color: white;
+    border: 1px solid black;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+
+/* Button styling */
+button {
+    padding: 8px 15px;
+    background-color: black;
+    color: white;
+    border: none;
+}
+
+
+/* Output paragraph styling */
+p {
+    padding: 10px;
+    background-color: #eee;
+}

@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Program</title>
+
+    <!-- Importing the jQuery library from CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- CSS Styling -->
+    <style>
+        /* Styling the entire webpage */
+        body
+        {
+            background-color: lightgray;
+            font-family: Arial;
+        }
+
+        /* Styling the div that will be animated */
+        #box
+        {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+
+            /* Allows the div to move using the left property */
+            position: relative;
+
+            margin-top: 20px;
+        }
+
+        /* Styling all buttons */
+        button
+        {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>jQuery Append and Animation</h2>
+
+    <!-- ================= PARAGRAPH APPEND ================= -->
+
+    <!-- Existing paragraph content -->
+    <p id="p">Hello</p>
+
+    <!-- Input field to enter text -->
+    <input type="text" id="text" placeholder="Enter text">
+
+    <!-- Button to append text to the paragraph -->
+    <button id="add">Append</button>
+
+
+    <!-- ================= LIST APPEND ================= -->
+
+    <!-- Existing unordered list -->
+    <ul id="list">
+        <li>HTML</li>
+        <li>CSS</li>
+    </ul>
+
+    <!-- Input field to enter a new list item -->
+    <input type="text" id="item" placeholder="Enter list item">
+
+    <!-- Button to add a new list item -->
+    <button id="addlist">Add List</button>
+
+    <br>
+
+
+    <!-- ================= ANIMATION ================= -->
+
+    <!-- Button to start the animation -->
+    <button id="animate">Animate</button>
+
+    <!-- Div element that will be animated -->
+    <div id="box"></div>
+
+
+    <!-- ================= JQUERY SCRIPT ================= -->
+
+    <script>
+
+        // Wait until the HTML document is fully loaded
+        $(document).ready(function()
+        {
+
+            // a) Append content to paragraph
+
+            // Execute this function when Append button is clicked
+            $("#add").click(function()
+            {
+                // Get the value entered in the text input field
+                var x = $("#text").val();
+
+                // Append the entered text to the existing paragraph
+                $("#p").append(" " + x);
+            });
+
+
+            // a) Append content to list
+
+            // Execute this function when Add List button is clicked
+            $("#addlist").click(function()
+            {
+                // Get the value entered in the list input field
+                var x = $("#item").val();
+
+                // Create a new list item and append it to the existing list
+                $("#list").append("<li>" + x + "</li>");
+            });
+
+
+            // b) Animate the div
+            // c) Change background color
+
+            // Execute this function when Animate button is clicked
+            $("#animate").click(function()
+            {
+                // Select the div and start its animation
+                $("#box").animate(
+                {
+                    // Increase width from 100px to 200px
+                    width: "200px",
+
+                    // Increase height from 100px to 150px
+                    height: "150px",
+
+                    // Move the div 200px to the right
+                    left: "200px"
+
+                },
+
+                // Animation duration: 1000 milliseconds (1 second)
+                1000,
+
+                // Callback function executed after animation finishes
+                function()
+                {
+                    // this refers to the currently animated div
+                    // Change its background color from blue to red
+                    $(this).css("background-color", "red");
+                });
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
